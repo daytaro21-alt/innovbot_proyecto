@@ -1,0 +1,19 @@
+# Credenciales y variables locales (NUNCA subir a GitHub)
+.env
+.env.*
+!.env.example
+
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Base de datos SQLite local y archivos temporales
+data/*.db
+data/*.sqlite*
+*.log
+.DS_Store
+Thumbs.db

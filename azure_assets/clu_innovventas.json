@@ -1,0 +1,562 @@
+{
+  "projectFileVersion": "2022-05-01",
+  "stringIndexType": "Utf16CodeUnit",
+  "metadata": {
+    "projectKind": "Conversation",
+    "settings": {
+      "confidenceThreshold": 0.7
+    },
+    "projectName": "InnovVentas-CLU",
+    "multilingual": false,
+    "description": "Modelo CLU para el chatbot de E-commerce InnovBot (InnovVentas - SENATI AI-900T00)",
+    "language": "es"
+  },
+  "assets": {
+    "projectKind": "Conversation",
+    "intents": [
+      {
+        "category": "ConsultarEspecificaciones"
+      },
+      {
+        "category": "VerificarStock"
+      },
+      {
+        "category": "ConsultarMetodosPago"
+      },
+      {
+        "category": "ConsultarEnvioPedido"
+      },
+      {
+        "category": "AsistenciaCompraYRecomendacion"
+      },
+      {
+        "category": "SoporteTecnicoBasico"
+      },
+      {
+        "category": "EscalarAgenteHumano"
+      }
+    ],
+    "entities": [
+      {
+        "category": "CategoriaProducto",
+        "compositionSetting": "combineComponents"
+      },
+      {
+        "category": "Marca",
+        "compositionSetting": "combineComponents"
+      },
+      {
+        "category": "MetodoPago",
+        "compositionSetting": "combineComponents"
+      },
+      {
+        "category": "Ciudad",
+        "compositionSetting": "combineComponents"
+      },
+      {
+        "category": "TipoFalla",
+        "compositionSetting": "combineComponents"
+      },
+      {
+        "category": "Presupuesto",
+        "compositionSetting": "combineComponents"
+      }
+    ],
+    "utterances": [
+      {
+        "text": "¿Qué procesador tiene la laptop Asus TUF F15?",
+        "language": "es",
+        "intent": "ConsultarEspecificaciones",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 25,
+            "length": 6
+          },
+          {
+            "category": "Marca",
+            "offset": 32,
+            "length": 4
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Dame las especificaciones técnicas del monitor LG",
+        "language": "es",
+        "intent": "ConsultarEspecificaciones",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 39,
+            "length": 7
+          },
+          {
+            "category": "Marca",
+            "offset": 47,
+            "length": 2
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Cuánta RAM trae la laptop Lenovo IdeaPad?",
+        "language": "es",
+        "intent": "ConsultarEspecificaciones",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 20,
+            "length": 6
+          },
+          {
+            "category": "Marca",
+            "offset": 27,
+            "length": 6
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿La tarjeta gráfica RTX 4060 es compatible con fuente de 650W?",
+        "language": "es",
+        "intent": "ConsultarEspecificaciones",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 4,
+            "length": 15
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Qué características tiene el teclado mecánico Logitech?",
+        "language": "es",
+        "intent": "ConsultarEspecificaciones",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 30,
+            "length": 7
+          },
+          {
+            "category": "Marca",
+            "offset": 47,
+            "length": 8
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Muéstrame la ficha técnica del SSD Samsung",
+        "language": "es",
+        "intent": "ConsultarEspecificaciones",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 31,
+            "length": 3
+          },
+          {
+            "category": "Marca",
+            "offset": 35,
+            "length": 7
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Tienen en stock la laptop Asus TUF F15?",
+        "language": "es",
+        "intent": "VerificarStock",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 20,
+            "length": 6
+          },
+          {
+            "category": "Marca",
+            "offset": 27,
+            "length": 4
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Quedan unidades disponibles del mouse Logitech?",
+        "language": "es",
+        "intent": "VerificarStock",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 33,
+            "length": 5
+          },
+          {
+            "category": "Marca",
+            "offset": 39,
+            "length": 8
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Hay disponibilidad inmediata del monitor LG?",
+        "language": "es",
+        "intent": "VerificarStock",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 34,
+            "length": 7
+          },
+          {
+            "category": "Marca",
+            "offset": 42,
+            "length": 2
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Tienen disponible la tarjeta gráfica RTX 4060?",
+        "language": "es",
+        "intent": "VerificarStock",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 22,
+            "length": 15
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Cuándo vuelve a ingresar stock de laptops Lenovo?",
+        "language": "es",
+        "intent": "VerificarStock",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 35,
+            "length": 7
+          },
+          {
+            "category": "Marca",
+            "offset": 43,
+            "length": 6
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Aceptan Yape o Plin para pagar?",
+        "language": "es",
+        "intent": "ConsultarMetodosPago",
+        "entities": [
+          {
+            "category": "MetodoPago",
+            "offset": 9,
+            "length": 4
+          },
+          {
+            "category": "MetodoPago",
+            "offset": 16,
+            "length": 4
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Puedo pagar con tarjeta de crédito en cuotas sin intereses?",
+        "language": "es",
+        "intent": "ConsultarMetodosPago",
+        "entities": [
+          {
+            "category": "MetodoPago",
+            "offset": 17,
+            "length": 18
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Cómo solicito factura electrónica con RUC?",
+        "language": "es",
+        "intent": "ConsultarMetodosPago",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Qué métodos de pago tienen disponibles?",
+        "language": "es",
+        "intent": "ConsultarMetodosPago",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Aceptan transferencia bancaria BCP?",
+        "language": "es",
+        "intent": "ConsultarMetodosPago",
+        "entities": [
+          {
+            "category": "MetodoPago",
+            "offset": 9,
+            "length": 22
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Cuánto demora el envío a Piura?",
+        "language": "es",
+        "intent": "ConsultarEnvioPedido",
+        "entities": [
+          {
+            "category": "Ciudad",
+            "offset": 26,
+            "length": 5
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Cuál es el costo de envío a Lima?",
+        "language": "es",
+        "intent": "ConsultarEnvioPedido",
+        "entities": [
+          {
+            "category": "Ciudad",
+            "offset": 29,
+            "length": 4
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Dónde está mi pedido IV-4582?",
+        "language": "es",
+        "intent": "ConsultarEnvioPedido",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Hacen envíos a Arequipa y Trujillo?",
+        "language": "es",
+        "intent": "ConsultarEnvioPedido",
+        "entities": [
+          {
+            "category": "Ciudad",
+            "offset": 16,
+            "length": 8
+          },
+          {
+            "category": "Ciudad",
+            "offset": 27,
+            "length": 8
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Tienen opción de recojo en tienda?",
+        "language": "es",
+        "intent": "ConsultarEnvioPedido",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "Busco una laptop para diseño gráfico de hasta 4000 soles",
+        "language": "es",
+        "intent": "AsistenciaCompraYRecomendacion",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 10,
+            "length": 6
+          },
+          {
+            "category": "Presupuesto",
+            "offset": 46,
+            "length": 10
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Qué laptop me recomiendas para programación e inteligencia artificial?",
+        "language": "es",
+        "intent": "AsistenciaCompraYRecomendacion",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 5,
+            "length": 6
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Quiero comprar un monitor gamer económico de máximo 900 soles",
+        "language": "es",
+        "intent": "AsistenciaCompraYRecomendacion",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 18,
+            "length": 7
+          },
+          {
+            "category": "Presupuesto",
+            "offset": 52,
+            "length": 9
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Recomiéndame accesorios para mi laptop",
+        "language": "es",
+        "intent": "AsistenciaCompraYRecomendacion",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 32,
+            "length": 6
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Necesito una PC o laptop buena para estudiar ingeniería",
+        "language": "es",
+        "intent": "AsistenciaCompraYRecomendacion",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 18,
+            "length": 6
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Mi laptop no enciende después de cargarla",
+        "language": "es",
+        "intent": "SoporteTecnicoBasico",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 3,
+            "length": 6
+          },
+          {
+            "category": "TipoFalla",
+            "offset": 10,
+            "length": 11
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Mi equipo no conecta al Wi-Fi",
+        "language": "es",
+        "intent": "SoporteTecnicoBasico",
+        "entities": [
+          {
+            "category": "TipoFalla",
+            "offset": 10,
+            "length": 19
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "¿Cómo tramito la garantía de un monitor defectuoso?",
+        "language": "es",
+        "intent": "SoporteTecnicoBasico",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 32,
+            "length": 7
+          },
+          {
+            "category": "TipoFalla",
+            "offset": 40,
+            "length": 10
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "El teclado tiene teclas que no responden",
+        "language": "es",
+        "intent": "SoporteTecnicoBasico",
+        "entities": [
+          {
+            "category": "CategoriaProducto",
+            "offset": 3,
+            "length": 7
+          },
+          {
+            "category": "TipoFalla",
+            "offset": 28,
+            "length": 12
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Necesito soporte técnico para instalar drivers",
+        "language": "es",
+        "intent": "SoporteTecnicoBasico",
+        "entities": [
+          {
+            "category": "TipoFalla",
+            "offset": 30,
+            "length": 16
+          }
+        ],
+        "dataset": "Train"
+      },
+      {
+        "text": "Quiero hablar con un asesor humano",
+        "language": "es",
+        "intent": "EscalarAgenteHumano",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "Comunícame con una persona real por favor",
+        "language": "es",
+        "intent": "EscalarAgenteHumano",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "Esto no me ayuda nada, pásame con soporte humano",
+        "language": "es",
+        "intent": "EscalarAgenteHumano",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "Estoy muy molesto, quiero hablar con un representante",
+        "language": "es",
+        "intent": "EscalarAgenteHumano",
+        "entities": [],
+        "dataset": "Train"
+      },
+      {
+        "text": "Necesito atención personalizada de un agente",
+        "language": "es",
+        "intent": "EscalarAgenteHumano",
+        "entities": [],
+        "dataset": "Train"
+      }
+    ]
+  }
+}

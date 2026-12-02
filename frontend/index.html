@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InnovVentas Perú | Tecnología, Laptops y Componentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#003d9b",
+            "primary-container": "#0052cc",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "secondary-container": "#dae2fd",
+            "on-secondary-container": "#131b2e",
+            "surface": "#f7f9fb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "surface-container-high": "#e6e8ea",
+            "surface-container-highest": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#434654",
+            "outline": "#737685",
+            "outline-variant": "#d8dce6",
+            "inverse-surface": "#0f172a",
+            "inverse-on-surface": "#eff1f3",
+            "inverse-primary": "#93c5fd",
+            "tertiary": "#334155",
+            "on-tertiary": "#ffffff"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-surface font-sans text-[14px] text-on-surface antialiased">
+
+  <!-- Header fijo estilo Retail (Stitch InnovVentas Retail) -->
+  <header class="fixed top-0 w-full z-40">
+    <!-- Barra de utilidades -->
+    <div class="bg-inverse-surface text-inverse-on-surface h-8 flex items-center">
+      <div class="w-full max-w-[1440px] mx-auto px-6 flex items-center justify-between text-[12px] font-medium">
+        <span class="truncate">Envío gratis en Lima y Piura desde S/ 350 | Hasta 6 cuotas sin intereses</span>
+        <button id="btnStorePickup" type="button" class="shrink-0 hover:text-inverse-primary transition-colors">
+          Retiro en tienda
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra principal -->
+    <div class="bg-surface-container-lowest border-b border-outline-variant h-16 flex items-center">
+      <div class="w-full max-w-[1440px] mx-auto px-6 flex items-center justify-between gap-6">
+        <!-- Logo geométrico limpio -->
+        <a href="#" id="brandHome" class="flex items-center gap-2.5 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#0052CC"/>
+            <path d="M9 10H13V22H9V10Z" fill="white"/>
+            <path d="M15 10L19.2 22H23L27 10H23.2L21.1 17.4L18.9 10H15Z" fill="#93C5FD"/>
+          </svg>
+          <span class="text-[20px] font-bold tracking-tight text-on-surface">InnovVentas</span>
+        </a>
+
+        <!-- Buscador funcional -->
+        <form id="searchForm" class="hidden md:flex flex-1 max-w-2xl items-center">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar laptops, tarjetas gráficas, monitores, procesadores..."
+            class="w-full h-10 px-4 bg-surface-container-lowest border border-outline-variant rounded-l-md text-[14px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container"
+          />
+          <button
+            type="submit"
+            aria-label="Buscar"
+            class="h-10 px-4 bg-primary-container text-white hover:bg-primary rounded-r-md flex items-center justify-center transition-colors"
+          >
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </button>
+        </form>
+
+        <!-- Acciones derechas -->
+        <div class="flex items-center gap-5 shrink-0">
+          <button id="btnOrders" type="button" class="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-semibold text-on-surface-variant hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>Mis Pedidos</span>
+          </button>
+          <button id="btnOpenCart" type="button" aria-label="Abrir carrito" class="relative p-1.5 text-on-surface hover:text-primary-container transition-colors flex items-center">
+            <span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+            <span id="cartCount" class="absolute -top-1 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-primary-container text-white text-[11px] font-semibold flex items-center justify-center tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Franja horizontal de categorías -->
+    <div class="bg-surface-container-lowest border-b border-outline-variant h-11 flex items-center overflow-x-auto no-scrollbar">
+      <nav id="topCategoryNav" class="w-full max-w-[1440px] mx-auto px-6 flex items-center gap-6 whitespace-nowrap text-[13px] font-semibold text-on-surface-variant">
+        <!-- Generado dinámicamente -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="w-full pt-[148px] pb-16 min-h-screen">
+    <div class="w-full max-w-[1440px] mx-auto px-6">
+      <!-- Buscador móvil -->
+      <form id="mobileSearchForm" class="flex md:hidden mb-4">
+        <input
+          id="mobileSearchInput"
+          type="search"
+          placeholder="Buscar productos..."
+          class="w-full h-10 px-3 bg-white border border-outline-variant rounded-l-md text-[14px] focus:outline-none focus:border-primary-container"
+        />
+        <button type="submit" class="h-10 px-4 bg-primary-container text-white rounded-r-md flex items-center">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+      </form>
+
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        <!-- Sidebar Izquierdo (260px) -->
+        <aside class="w-full lg:w-[260px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-6">
+          <!-- Categorías -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-[15px] font-semibold text-on-surface">Categorías</h2>
+              <button id="btnClearFilters" type="button" class="text-[12px] font-semibold text-primary-container hover:underline">Limpiar</button>
+            </div>
+            <ul id="sidebarCategories" class="flex flex-col gap-1 text-[13px]">
+              <!-- Generado dinámicamente -->
+            </ul>
+          </div>
+
+          <div class="h-px bg-outline-variant w-full"></div>
+
+          <!-- Rango de Precio -->
+          <div>
+            <h2 class="text-[15px] font-semibold text-on-surface mb-3">Rango de Precio (S/)</h2>
+            <div class="grid grid-cols-2 gap-2 mb-3">
+              <div>
+                <label for="priceMin" class="block text-[11px] font-semibold text-on-surface-variant mb-1">Mín (S/)</label>
+                <input id="priceMin" type="number" min="0" placeholder="0" class="w-full h-9 px-2.5 bg-surface-container-low border border-outline-variant rounded-md text-[13px] tabular-nums focus:outline-none focus:border-primary-container" />
+              </div>
+              <div>
+                <label for="priceMax" class="block text-[11px] font-semibold text-on-surface-variant mb-1">Máx (S/)</label>
+                <input id="priceMax" type="number" min="0" placeholder="9000" class="w-full h-9 px-2.5 bg-surface-container-low border border-outline-variant rounded-md text-[13px] tabular-nums focus:outline-none focus:border-primary-container" />
+              </div>
+            </div>
+            <div id="quickPriceRanges" class="flex flex-col gap-1.5 text-[13px]">
+              <button type="button" data-min="" data-max="500" class="price-pill text-left px-3 py-1.5 rounded-md bg-surface-container-low hover:bg-secondary-container text-on-surface-variant transition-colors">Hasta S/ 500</button>
+              <button type="button" data-min="500" data-max="1500" class="price-pill text-left px-3 py-1.5 rounded-md bg-surface-container-low hover:bg-secondary-container text-on-surface-variant transition-colors">S/ 500 - S/ 1,500</button>
+              <button type="button" data-min="1500" data-max="3500" class="price-pill text-left px-3 py-1.5 rounded-md bg-surface-container-low hover:bg-secondary-container text-on-surface-variant transition-colors">S/ 1,500 - S/ 3,500</button>
+              <button type="button" data-min="3500" data-max="" class="price-pill text-left px-3 py-1.5 rounded-md bg-surface-container-low hover:bg-secondary-container text-on-surface-variant transition-colors">Más de S/ 3,500</button>
+            </div>
+          </div>
+
+          <div class="h-px bg-outline-variant w-full"></div>
+
+          <!-- Marcas -->
+          <div>
+            <h2 class="text-[15px] font-semibold text-on-surface mb-3">Marca</h2>
+            <div id="sidebarBrands" class="flex flex-col gap-1.5 text-[13px] max-h-56 overflow-y-auto pr-1">
+              <!-- Generado dinámicamente -->
+            </div>
+          </div>
+
+          <div class="h-px bg-outline-variant w-full"></div>
+
+          <!-- Disponibilidad -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-[15px] font-semibold text-on-surface">Disponibilidad</h2>
+              <p class="text-[12px] text-on-surface-variant">Solo en stock</p>
+            </div>
+            <button id="stockToggle" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors">
+              <span id="stockToggleKnob" class="pointer-events-none inline-block h-5 w-5 translate-x-5 translate-y-0.5 rounded-full bg-white shadow-sm transition-transform"></span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Área Principal del Catálogo -->
+        <section class="flex-1 min-w-0 flex flex-col gap-4 w-full">
+          <!-- Toolbar superior -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p id="resultsSummary" class="text-[14px] text-on-surface-variant tabular-nums">
+              Cargando catálogo...
+            </p>
+            <div class="flex items-center gap-2.5">
+              <label for="sortSelect" class="text-[12px] font-semibold text-on-surface-variant shrink-0">Ordenar por:</label>
+              <select id="sortSelect" class="h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px] font-medium text-on-surface focus:outline-none focus:border-primary-container cursor-pointer">
+                <option value="relevancia">Relevancia</option>
+                <option value="menor-precio">Menor precio</option>
+                <option value="mayor-precio">Mayor precio</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grilla 3 columnas -->
+          <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- Tarjetas generadas dinámicamente -->
+          </div>
+
+          <!-- Paginación -->
+          <nav id="paginationNav" aria-label="Paginación de catálogo" class="flex items-center justify-center flex-wrap gap-1.5 pt-4">
+            <!-- Generado dinámicamente -->
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Carrito deslizable -->
+  <div id="cartOverlay" class="fixed inset-0 bg-slate-900/40 z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 w-[380px] max-w-[95vw] h-screen bg-white border-l border-outline-variant shadow-2xl z-50 flex flex-col hidden">
+    <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-container">shopping_cart</span>
+        <h3 class="text-[16px] font-semibold">Tu Carrito</h3>
+      </div>
+      <button id="btnCloseCart" type="button" aria-label="Cerrar carrito" class="p-1 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 flex flex-col gap-3"></div>
+
+    <div class="p-5 border-t border-outline-variant bg-surface flex flex-col gap-2.5">
+      <div class="flex items-center justify-between text-[13px] text-on-surface-variant">
+        <span>Subtotal</span>
+        <span id="cartSubtotal" class="font-medium text-on-surface tabular-nums">S/ 0.00</span>
+      </div>
+      <div class="flex items-center justify-between text-[12px] text-on-surface-variant">
+        <span>IGV (18% incluido)</span>
+        <span id="cartIgv" class="tabular-nums">S/ 0.00</span>
+      </div>
+      <div class="flex items-center justify-between text-[13px] text-on-surface-variant">
+        <span>Envío estimado (Lima / Piura)</span>
+        <span id="cartShipping" class="font-medium tabular-nums">S/ 0.00</span>
+      </div>
+      <div class="h-px bg-outline-variant my-0.5"></div>
+      <div class="flex items-center justify-between text-[15px]">
+        <span class="text-on-surface font-semibold">Total a pagar</span>
+        <strong id="cartTotal" class="text-[18px] font-bold text-on-surface tabular-nums">S/ 0.00</strong>
+      </div>
+      <div class="text-[12px] text-on-surface-variant bg-surface-container-low border border-outline-variant rounded-md px-3 py-2 flex items-center justify-between gap-2">
+        <span>Asistencia automática tras 45 s en carrito.</span>
+        <button id="btnSimRescue" type="button" class="text-primary-container font-semibold hover:underline shrink-0">Probar rescate</button>
+      </div>
+      <button id="btnCheckout" type="button" class="w-full h-11 bg-primary-container hover:bg-primary text-white font-semibold rounded-md transition-colors">
+        Continuar al pago
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal: Detalle de Producto -->
+  <div id="productModal" class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-outline-variant rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+      <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-white z-10">
+        <div>
+          <span id="pmBrandSku" class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant"></span>
+          <h3 id="pmTitle" class="text-[17px] font-semibold text-on-surface"></h3>
+        </div>
+        <button id="btnCloseProductModal" type="button" aria-label="Cerrar detalle" class="p-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-3">
+          <div class="w-full h-64 bg-surface-container-low rounded-lg flex items-center justify-center p-5 border border-outline-variant">
+            <img id="pmImage" src="" alt="" class="w-full h-full object-contain" />
+          </div>
+          <div id="pmAccessoryBox" class="p-3.5 rounded-lg bg-surface border border-outline-variant hidden">
+            <span class="block text-[11px] font-semibold uppercase text-on-surface-variant mb-1.5">Complemento recomendado</span>
+            <div class="flex items-center gap-3">
+              <img id="pmAccImg" src="" alt="" class="w-12 h-12 object-contain bg-white rounded border border-outline-variant p-1 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <p id="pmAccName" class="text-[12px] font-semibold text-on-surface truncate"></p>
+                <p id="pmAccPrice" class="text-[12px] text-primary-container font-semibold tabular-nums"></p>
+              </div>
+              <button id="pmAccAddBtn" type="button" class="px-2.5 h-8 bg-white border border-outline-variant hover:bg-surface-container-low text-[12px] font-semibold rounded-md shrink-0">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-baseline justify-between mb-1">
+              <span id="pmPrice" class="text-[26px] font-bold text-on-surface tabular-nums"></span>
+              <span id="pmBadge" class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[11px] font-semibold"></span>
+            </div>
+            <p id="pmStock" class="text-[13px] font-medium mb-4"></p>
+            <h4 class="text-[13px] font-semibold text-on-surface uppercase tracking-wide mb-2">Especificaciones técnicas</h4>
+            <table class="w-full text-[13px] border border-outline-variant rounded-md overflow-hidden">
+              <tbody id="pmSpecsBody"></tbody>
+            </table>
+          </div>
+          <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+            <div class="flex items-center gap-2">
+              <div class="flex items-center border border-outline-variant rounded-md h-10">
+                <button id="pmQtyMinus" type="button" class="w-9 h-full hover:bg-surface-container-low font-semibold">−</button>
+                <span id="pmQtyVal" class="w-9 text-center font-semibold tabular-nums">1</span>
+                <button id="pmQtyPlus" type="button" class="w-9 h-full hover:bg-surface-container-low font-semibold">+</button>
+              </div>
+              <button id="pmAddCartBtn" type="button" class="flex-1 h-10 bg-primary-container hover:bg-primary text-white text-[13px] font-semibold rounded-md transition-colors">
+                Agregar al carrito
+              </button>
+            </div>
+            <button id="pmAskBotBtn" type="button" class="w-full h-9 bg-white border border-outline-variant hover:bg-surface-container-low text-primary-container text-[13px] font-semibold rounded-md transition-colors">
+              Consultar compatibilidad con InnovBot
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pasarela de Pagos (Checkout 3 pasos Perú) -->
+  <div id="checkoutModal" class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-outline-variant rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+      <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-white z-10">
+        <div>
+          <h3 class="text-[16px] font-semibold text-on-surface">Finalizar Compra — InnovVentas Perú</h3>
+          <div class="flex items-center gap-3 text-[12px] mt-1">
+            <span id="ckStep1Pill" class="font-semibold text-primary-container">1. Datos y envío</span>
+            <span class="text-slate-300">›</span>
+            <span id="ckStep2Pill" class="text-on-surface-variant">2. Método de pago</span>
+            <span class="text-slate-300">›</span>
+            <span id="ckStep3Pill" class="text-on-surface-variant">3. Confirmación</span>
+          </div>
+        </div>
+        <button id="btnCloseCheckout" type="button" aria-label="Cerrar checkout" class="p-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Paso 1: Datos y envío -->
+      <form id="ckStep1" class="p-6 flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Nombre completo *</label>
+            <input id="ckName" type="text" required placeholder="Ej. Carlos Mendoza Pérez" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Correo electrónico *</label>
+            <input id="ckEmail" type="email" required placeholder="cliente@correo.pe" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Comprobante *</label>
+            <select id="ckDocType" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]">
+              <option value="Boleta">Boleta electrónica (DNI)</option>
+              <option value="Factura">Factura electrónica (RUC)</option>
+            </select>
+          </div>
+          <div>
+            <label id="ckDocLabel" class="block text-[12px] font-semibold text-on-surface-variant mb-1">Número de DNI *</label>
+            <input id="ckDocNum" type="text" required placeholder="8 dígitos (DNI) u 11 (RUC)" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px] tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Celular</label>
+            <input id="ckPhone" type="tel" placeholder="987 654 321" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px] tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Modalidad de entrega *</label>
+            <select id="ckDelivery" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]">
+              <option value="Envío a domicilio">Envío a domicilio</option>
+              <option value="Retiro en tienda">Retiro en tienda (Gratis)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Ciudad *</label>
+            <select id="ckCity" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]">
+              <option value="Piura">Piura (Gratis desde S/ 350)</option>
+              <option value="Lima">Lima Metropolitana (Gratis desde S/ 350)</option>
+              <option value="Arequipa">Arequipa (S/ 22.00)</option>
+              <option value="Trujillo">Trujillo (S/ 22.00)</option>
+              <option value="Chiclayo">Chiclayo (S/ 22.00)</option>
+              <option value="Cusco">Cusco (S/ 22.00)</option>
+            </select>
+          </div>
+          <div id="ckAddressWrap">
+            <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Dirección de entrega *</label>
+            <input id="ckAddress" type="text" placeholder="Av. Grau 1245, Piura" class="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]" />
+          </div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-surface border border-outline-variant flex flex-wrap items-center justify-between gap-2 text-[13px]">
+          <span id="ckStep1Summary" class="text-on-surface-variant tabular-nums"></span>
+          <strong id="ckStep1Total" class="text-[16px] text-on-surface tabular-nums"></strong>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeCheckoutModal()" class="px-4 h-10 bg-white border border-outline-variant rounded-md text-[13px] font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 h-10 bg-primary-container hover:bg-primary text-white rounded-md text-[13px] font-semibold">Continuar al pago</button>
+        </div>
+      </form>
+
+      <!-- Paso 2: Método de pago -->
+      <div id="ckStep2" class="p-6 flex flex-col gap-4 hidden">
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="tabPayCard" type="button" class="h-11 rounded-md border-2 border-primary-container bg-blue-50 text-primary-container font-semibold text-[13px]">
+            Tarjeta Crédito / Débito
+          </button>
+          <button id="tabPayYape" type="button" class="h-11 rounded-md border border-outline-variant bg-white text-on-surface font-semibold text-[13px]">
+            Yape / Plin (QR)
+          </button>
+        </div>
+
+        <!-- Formulario Tarjeta -->
+        <div id="payCardForm" class="flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Número de tarjeta (Visa / Mastercard) *</label>
+              <input id="cardNumber" type="text" maxlength="19" placeholder="4532 8910 2345 6789" class="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[14px] tabular-nums tracking-wider" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Vencimiento (MM/AA) *</label>
+              <input id="cardExpiry" type="text" maxlength="5" placeholder="08/29" class="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[14px] tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">CVV *</label>
+              <input id="cardCvv" type="password" maxlength="4" placeholder="123" class="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[14px] tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Banco emisor</label>
+              <select id="cardBank" class="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]">
+                <option value="BCP">BCP (hasta 6 cuotas sin intereses)</option>
+                <option value="BBVA">BBVA (hasta 6 cuotas sin intereses)</option>
+                <option value="Interbank">Interbank (hasta 6 cuotas sin intereses)</option>
+                <option value="Scotiabank">Scotiabank</option>
+                <option value="Otro">Otro banco</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Cuotas</label>
+              <select id="cardInstallments" class="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px]"></select>
+            </div>
+          </div>
+          <p id="installmentInfo" class="text-[12px] text-emerald-700 font-medium"></p>
+        </div>
+
+        <!-- Formulario Yape / Plin -->
+        <div id="payYapeForm" class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-lg bg-surface border border-outline-variant hidden">
+          <div class="bg-white p-3 rounded-lg border border-outline-variant shrink-0">
+            <svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-label="QR Yape Plin InnovVentas">
+              <rect width="128" height="128" fill="#ffffff"/>
+              <rect x="8" y="8" width="32" height="32" fill="#0f172a"/><rect x="14" y="14" width="20" height="20" fill="#fff"/><rect x="19" y="19" width="10" height="10" fill="#0052cc"/>
+              <rect x="88" y="8" width="32" height="32" fill="#0f172a"/><rect x="94" y="14" width="20" height="20" fill="#fff"/><rect x="99" y="19" width="10" height="10" fill="#0052cc"/>
+              <rect x="8" y="88" width="32" height="32" fill="#0f172a"/><rect x="14" y="94" width="20" height="20" fill="#fff"/><rect x="19" y="99" width="10" height="10" fill="#0052cc"/>
+              <rect x="48" y="14" width="8" height="8" fill="#0f172a"/><rect x="64" y="14" width="8" height="16" fill="#0f172a"/><rect x="48" y="30" width="16" height="8" fill="#0f172a"/>
+              <rect x="14" y="50" width="16" height="8" fill="#0f172a"/><rect x="38" y="50" width="16" height="16" fill="#0052cc"/><rect x="62" y="50" width="12" height="8" fill="#0f172a"/>
+              <rect x="82" y="50" width="16" height="16" fill="#0f172a"/><rect x="106" y="50" width="12" height="12" fill="#0f172a"/>
+              <rect x="14" y="68" width="12" height="12" fill="#0f172a"/><rect x="52" y="72" width="20" height="8" fill="#0f172a"/><rect x="80" y="74" width="10" height="10" fill="#0052cc"/>
+              <rect x="50" y="90" width="12" height="24" fill="#0f172a"/><rect x="70" y="92" width="16" height="12" fill="#0f172a"/><rect x="94" y="92" width="20" height="20" fill="#0f172a"/>
+            </svg>
+          </div>
+          <div class="flex-1 flex flex-col gap-2 text-[13px]">
+            <p class="font-semibold text-on-surface">Escanea el QR con Yape o Plin</p>
+            <p class="text-on-surface-variant">Titular: <strong>InnovVentas Perú S.A.C.</strong> · Celular: <strong class="tabular-nums">987 654 321</strong></p>
+            <p class="text-on-surface-variant">Monto exacto: <strong id="yapeAmount" class="text-primary-container tabular-nums"></strong></p>
+            <div>
+              <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Número de operación (6 dígitos) *</label>
+              <input id="yapeOpCode" type="text" maxlength="10" placeholder="Ej. 482910" class="w-full h-9 px-3 bg-white border border-outline-variant rounded-md text-[13px] tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <p id="ckPayError" class="text-[12px] text-red-600 font-medium hidden"></p>
+
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+          <button id="btnCkBack" type="button" class="px-4 h-10 bg-white border border-outline-variant rounded-md text-[13px] font-semibold">Volver</button>
+          <button id="btnCkConfirm" type="button" class="px-6 h-10 bg-primary-container hover:bg-primary text-white rounded-md text-[13px] font-semibold">
+            Confirmar pago
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 3: Comprobante / Boleta -->
+      <div id="ckStep3" class="p-6 flex flex-col gap-4 hidden">
+        <div id="receiptPrintable" class="p-5 rounded-lg border border-outline-variant bg-surface flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase text-emerald-700">Pago aprobado · Orden confirmada</span>
+              <h4 id="rcOrderId" class="text-[20px] font-bold text-on-surface tabular-nums"></h4>
+            </div>
+            <div class="text-right text-[12px] text-on-surface-variant">
+              <strong class="block text-on-surface">InnovVentas Perú S.A.C.</strong>
+              <span id="rcDate"></span>
+            </div>
+          </div>
+          <div id="rcMeta" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px] text-on-surface-variant"></div>
+          <div id="rcItems" class="border-t border-b border-outline-variant py-2.5 flex flex-col gap-1.5 text-[13px]"></div>
+          <div id="rcTotals" class="flex flex-col items-end gap-1 text-[13px] tabular-nums"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="window.print()" class="px-4 h-10 bg-white border border-outline-variant hover:bg-surface-container-low rounded-md text-[13px] font-semibold">
+            Imprimir / Guardar comprobante
+          </button>
+          <div class="flex gap-2">
+            <button id="btnRcTrackBot" type="button" class="px-4 h-10 bg-secondary-container text-on-secondary-container rounded-md text-[13px] font-semibold">
+              Rastrear en InnovBot
+            </button>
+            <button id="btnRcViewOrders" type="button" class="px-4 h-10 bg-primary-container hover:bg-primary text-white rounded-md text-[13px] font-semibold">
+              Ver Mis Pedidos
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Mis Pedidos -->
+  <div id="ordersModal" class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-outline-variant rounded-xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <h3 class="text-[16px] font-semibold text-on-surface">Mis Pedidos y Seguimiento</h3>
+          <p class="text-[12px] text-on-surface-variant">Consulta el estado en tiempo real con tu código de pedido (ej. IV-2026-XXXX o IV-4582)</p>
+        </div>
+        <button id="btnCloseOrders" type="button" aria-label="Cerrar pedidos" class="p-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="px-6 py-3 bg-surface border-b border-outline-variant">
+        <form id="orderSearchForm" class="flex gap-2">
+          <input id="orderSearchInput" type="text" placeholder="Ingresa tu código de pedido (ej. IV-2026-1234 o IV-4582)" class="flex-1 h-9 px-3 bg-white border border-outline-variant rounded-md text-[13px] uppercase" />
+          <button type="submit" class="px-4 h-9 bg-primary-container hover:bg-primary text-white text-[13px] font-semibold rounded-md">Buscar</button>
+          <button id="btnOrdersReset" type="button" class="px-3 h-9 bg-white border border-outline-variant text-[12px] font-semibold rounded-md">Ver todos</button>
+        </form>
+      </div>
+      <div id="ordersList" class="p-6 overflow-y-auto flex flex-col gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Burbuja de rescate proactivo -->
+  <div id="proactiveBubble" class="fixed bottom-24 right-6 w-80 bg-white border border-primary-container rounded-xl shadow-xl p-4 z-40 hidden">
+    <button type="button" onclick="hideProactiveBubble()" aria-label="Cerrar aviso" class="absolute top-2.5 right-2.5 text-on-surface-variant hover:text-on-surface">
+      <span class="material-symbols-outlined text-[18px]">close</span>
+    </button>
+    <p class="text-[13px] font-semibold text-on-surface mb-1 pr-5">¿Tienes dudas antes de completar tu compra?</p>
+    <p class="text-[12px] text-on-surface-variant mb-3">InnovBot puede confirmarte stock inmediato, cuotas sin intereses o tiempo de envío.</p>
+    <button type="button" onclick="acceptProactiveRescue()" class="w-full h-9 bg-primary-container hover:bg-primary text-white text-[13px] font-semibold rounded-md transition-colors">
+      Consultar a InnovBot
+    </button>
+  </div>
+
+  <!-- InnovBot Asistente Flotante -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <section id="chatWidget" class="w-[360px] sm:w-[400px] max-w-[calc(100vw-24px)] h-[540px] max-h-[calc(100vh-110px)] bg-white border border-outline-variant rounded-xl shadow-2xl overflow-hidden flex flex-col hidden">
+      <header class="bg-primary-container text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+          <div>
+            <strong class="block text-[14px] leading-tight">InnovBot · Asistente Técnico</strong>
+            <span class="text-[11px] text-blue-100">Atención automatizada 24/7</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="btnToggleDebug" type="button" title="Mostrar/ocultar telemetría NLP" class="p-1.5 rounded hover:bg-primary transition-colors flex items-center">
+            <span class="material-symbols-outlined text-[18px]">analytics</span>
+          </button>
+          <button id="btnCloseChat" type="button" aria-label="Cerrar asistente" class="p-1.5 rounded hover:bg-primary transition-colors flex items-center">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 bg-surface flex flex-col gap-3"></div>
+
+      <div id="csatBar" class="bg-emerald-50 border-t border-emerald-200 px-3.5 py-2 flex items-center justify-between text-[12px] text-emerald-900 hidden">
+        <span class="font-medium">¿Te ayudó esta respuesta?</span>
+        <div class="flex gap-1">
+          <button type="button" onclick="sendCsat(1)" class="csat-btn">1</button>
+          <button type="button" onclick="sendCsat(2)" class="csat-btn">2</button>
+          <button type="button" onclick="sendCsat(3)" class="csat-btn">3</button>
+          <button type="button" onclick="sendCsat(4)" class="csat-btn">4</button>
+          <button type="button" onclick="sendCsat(5)" class="csat-btn">5</button>
+        </div>
+      </div>
+
+      <form id="chatForm" class="p-3 bg-white border-t border-outline-variant flex items-center gap-2">
+        <input id="chatInput" type="text" placeholder="Consulta especificaciones, stock, pagos..." autocomplete="off" required class="flex-1 h-9 px-3 bg-surface-container-low border border-outline-variant rounded-md text-[13px] focus:outline-none focus:border-primary-container" />
+        <button type="submit" aria-label="Enviar mensaje" class="h-9 w-9 bg-primary-container hover:bg-primary text-white rounded-md flex items-center justify-center shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </form>
+    </section>
+
+    <button id="chatFab" type="button" aria-label="Abrir InnovBot" class="h-12 px-5 bg-primary-container hover:bg-primary text-white rounded-full shadow-lg flex items-center gap-2 text-[14px] font-semibold transition-colors">
+      <span class="material-symbols-outlined text-[20px]">chat</span>
+      <span>InnovBot</span>
+    </button>
+  </div>
+
+  <!-- Modal discreto: Estado del sistema y KPIs (accesible desde el footer) -->
+  <div id="kpiModal" class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-outline-variant rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <h3 class="text-[16px] font-semibold text-on-surface">Estado del Sistema y Panel de KPIs</h3>
+          <p class="text-[12px] text-on-surface-variant">Telemetría en tiempo real de InnovBot y conectividad Microsoft Azure AI</p>
+        </div>
+        <button id="btnCloseKpis" type="button" class="p-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="p-6 flex flex-col gap-5">
+        <!-- Estado de servicios Azure -->
+        <div id="azureStatusGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[12px]">
+          <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+            <span class="block text-on-surface-variant font-medium">Custom Question Answering</span>
+            <strong id="svcCqa" class="text-on-surface">--</strong>
+          </div>
+          <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+            <span class="block text-on-surface-variant font-medium">Text Analytics (Sentimientos / PII)</span>
+            <strong id="svcText" class="text-on-surface">--</strong>
+          </div>
+          <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+            <span class="block text-on-surface-variant font-medium">Intenciones y Entidades (CLU)</span>
+            <strong id="svcClu" class="text-on-surface">--</strong>
+          </div>
+        </div>
+
+        <!-- Métricas KPI -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-lg border border-outline-variant">
+            <span class="text-[11px] font-semibold text-on-surface-variant uppercase">Mensajes Procesados</span>
+            <strong id="kpiTotalMsg" class="block text-[22px] font-bold tabular-nums mt-1">0</strong>
+            <span id="kpiEngineSplit" class="text-[11px] text-primary-container">Azure: 0 | Local: 0</span>
+          </div>
+          <div class="p-3.5 rounded-lg border border-outline-variant">
+            <span class="text-[11px] font-semibold text-on-surface-variant uppercase">Tasa de Contención</span>
+            <strong id="kpiContainment" class="block text-[22px] font-bold tabular-nums mt-1">100%</strong>
+            <span id="kpiFallback" class="text-[11px] text-on-surface-variant">Fallback: 0%</span>
+          </div>
+          <div class="p-3.5 rounded-lg border border-outline-variant">
+            <span class="text-[11px] font-semibold text-on-surface-variant uppercase">Satisfacción (CSAT)</span>
+            <strong id="kpiCsat" class="block text-[22px] font-bold tabular-nums mt-1">--</strong>
+            <span id="kpiCsatCount" class="text-[11px] text-on-surface-variant">0 evaluaciones</span>
+          </div>
+          <div class="p-3.5 rounded-lg border border-outline-variant">
+            <span class="text-[11px] font-semibold text-on-surface-variant uppercase">Latencia Promedio</span>
+            <strong id="kpiLatency" class="block text-[22px] font-bold tabular-nums mt-1">0 ms</strong>
+            <span class="text-[11px] text-on-surface-variant">Meta: &lt; 1,500 ms</span>
+          </div>
+          <div class="p-3.5 rounded-lg border border-outline-variant">
+            <span class="text-[11px] font-semibold text-on-surface-variant uppercase">Rescate Carrito / Ventas</span>
+            <strong id="kpiCartRescue" class="block text-[22px] font-bold tabular-nums mt-1">0 / 0</strong>
+            <span id="kpiCartAdds" class="text-[11px] text-on-surface-variant">Agregados vía bot: 0</span>
+          </div>
+          <div class="p-3.5 rounded-lg border border-outline-variant">
+            <span class="text-[11px] font-semibold text-on-surface-variant uppercase">Escalamientos / PII</span>
+            <strong id="kpiEscalations" class="block text-[22px] font-bold tabular-nums mt-1">0 / 0</strong>
+            <span id="kpiSentiments" class="text-[11px] text-on-surface-variant">Pos: 0 · Neu: 0 · Neg: 0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer corporativo oscuro (Stitch) -->
+  <footer class="w-full bg-inverse-surface text-inverse-on-surface py-10">
+    <div class="w-full max-w-[1440px] mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-[16px] font-semibold mb-2">InnovVentas Perú</h3>
+        <p class="text-[13px] text-slate-400">Hardware de alto rendimiento, garantía oficial y envíos seguros a todo el Perú.</p>
+      </div>
+      <div>
+        <h4 class="text-[14px] font-semibold mb-2">Empresa</h4>
+        <ul class="space-y-1.5 text-[13px] text-slate-400">
+          <li><a href="#" class="hover:text-white transition-colors">Sobre InnovVentas</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Sucursales Lima y Piura</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Ventas Corporativas (RUC)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[14px] font-semibold mb-2">Atención al Cliente</h4>
+        <ul class="space-y-1.5 text-[13px] text-slate-400">
+          <li><button type="button" onclick="openChatAndAsk('¿Cuál es la política de cambios y devoluciones?')" class="hover:text-white transition-colors">Garantía y Devoluciones</button></li>
+          <li><button type="button" onclick="openChatAndAsk('Necesito soporte técnico básico')" class="hover:text-white transition-colors">Soporte Técnico</button></li>
+          <li><button type="button" onclick="openChatAndAsk('¿Cómo protegen mis datos personales en el chat?')" class="hover:text-white transition-colors">Privacidad y Protección de Datos</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[14px] font-semibold mb-2">Métodos de Pago</h4>
+        <div class="flex flex-wrap gap-1.5 text-[12px] font-semibold">
+          <span class="px-2.5 py-1 bg-tertiary text-white rounded">Visa</span>
+          <span class="px-2.5 py-1 bg-tertiary text-white rounded">Mastercard</span>
+          <span class="px-2.5 py-1 bg-tertiary text-white rounded">Yape</span>
+          <span class="px-2.5 py-1 bg-tertiary text-white rounded">Plin</span>
+          <span class="px-2.5 py-1 bg-tertiary text-white rounded">PagoEfectivo</span>
+        </div>
+      </div>
+    </div>
+    <div class="w-full max-w-[1440px] mx-auto px-6 mt-8 pt-5 border-t border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-slate-400">
+      <span>© 2026 InnovVentas Perú S.A.C. Todos los derechos reservados.</span>
+      <button id="btnOpenKpis" type="button" class="text-[12px] font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+        <span id="footerStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>Estado del sistema y KPIs</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
